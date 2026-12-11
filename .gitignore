@@ -1,0 +1,38 @@
+# Built output
+/build/
+app/build/
+**/build/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Gradle
+.gradle/
+local.properties
+
+# Signing / secrets — NEVER commit these
+*.jks
+*.keystore
+keystore.properties
+key.properties
+*.pem
+*.p12
+*.env
+google-services.json
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+.navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

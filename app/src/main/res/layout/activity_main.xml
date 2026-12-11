@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/hud_bg_top">
+
+    <!-- Animated HUD background: rings, clock, battery arc -->
+    <com.jordan.jarvislauncher.HudView
+        android:id="@+id/hudView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Indicador de red, esquina superior derecha -->
+    <TextView
+        android:id="@+id/networkStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="48dp"
+        android:layout_marginEnd="18dp"
+        android:text="···"
+        android:textColor="@color/hud_cyan_dim"
+        android:textSize="14sp"
+        android:letterSpacing="0.15"
+        android:fontFamily="monospace"
+        android:textStyle="bold" />
+
+    <!-- Boton de linterna, esquina inferior izquierda -->
+    <FrameLayout
+        android:id="@+id/flashlightButton"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="24dp"
+        android:layout_marginBottom="44dp"
+        android:background="@drawable/bg_hud_icon_button"
+        android:clickable="true"
+        android:focusable="true"
+        android:padding="14dp">
+
+        <ImageView
+            android:id="@+id/flashlightIcon"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/ic_flash" />
+    </FrameLayout>
+
+    <!-- Dock de apps favoritas, justo arriba del boton APPS -->
+    <HorizontalScrollView
+        android:id="@+id/favoritesDockScroll"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="104dp"
+        android:scrollbars="none"
+        android:maxWidth="320dp">
+
+        <LinearLayout
+            android:id="@+id/favoritesDock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center" />
+    </HorizontalScrollView>
+
+    <!-- Bottom hint + button to open the app drawer -->
+    <LinearLayout
+        android:id="@+id/openDrawerButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="36dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="12dp"
+        android:background="@drawable/bg_hud_pill"
+        android:clickable="true"
+        android:focusable="true">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="▲  APPS  ▲"
+            android:textColor="@color/hud_cyan"
+            android:textSize="16sp"
+            android:letterSpacing="0.25"
+            android:fontFamily="monospace"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- App drawer panel, slides up from bottom, hidden by default -->
+    <FrameLayout
+        android:id="@+id/drawerScrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/hud_scrim"
+        android:visibility="gone"
+        android:clickable="true"
+        android:focusable="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="bottom"
+            android:orientation="vertical"
+            android:background="@drawable/bg_hud_panel"
+            android:paddingTop="18dp"
+            android:clickable="true"
+            android:focusable="true">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/apps_label"
+                android:textColor="@color/hud_cyan"
+                android:textSize="18sp"
+                android:gravity="center"
+                android:letterSpacing="0.4"
+                android:fontFamily="monospace"
+                android:textStyle="bold"
+                android:paddingBottom="12dp" />
+
+            <EditText
+                android:id="@+id/searchBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_hud_search"
+                android:hint="@string/search_hint"
+                android:textColorHint="@color/hud_cyan_dim"
+                android:textColor="@color/hud_white"
+                android:fontFamily="monospace"
+                android:textSize="15sp"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="10dp"
+                android:singleLine="true"
+                android:imeOptions="actionDone"
+                android:inputType="text" />
+
+            <com.jordan.jarvislauncher.CircularAppDial
+                android:id="@+id/appDial"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </LinearLayout>
+    </FrameLayout>
+
+</FrameLayout>
